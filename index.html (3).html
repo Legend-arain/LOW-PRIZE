@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindForge - Unlock the Psychology of Winning</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Orbitron:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, #000000 0%, #1a0000 50%, #330000 100%);
+            color: #ff4444;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #ff0000, #cc0000);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 2px solid #ff0000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Creepster', cursive;
+            font-size: 2rem;
+            color: #ff4444;
+            text-shadow: 0 0 20px #ff0000;
+            letter-spacing: 3px;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,0,0,0.6);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ff4444" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ff0000" stop-opacity="0"/></radialGradient></defs><circle cx="20" cy="20" r="1" fill="url(%23g)"><animate attributeName="r" values="1;2;1" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="3s" repeatCount="indefinite"/></circle><circle cx="80" cy="80" r="1" fill="url(%23g)"><animate attributeName="r" values="1;2;1" dur="3s" repeatCount="indefinite" begin="0.5s"/><animate attributeName="opacity" values="1;0;1" dur="3s" repeatCount="indefinite" begin="0.5s"/></circle></svg>') repeat;
+            animation: float 20s infinite linear;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px #ff0000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            opacity: 0.9;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff4444, #ff0000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: rgba(255,68,68,0.1);
+            border: 2px solid rgba(255,0,0,0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff0000, #ff4444, #ff0000);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #ff0000;
+            box-shadow: 0 20px 40px rgba(255,0,0,0.3);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #ff4444;
+        }
+
+        .warning {
+            background: rgba(255,0,0,0.2);
+            border: 1px solid #ff0000;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-weight: bold;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(255,0,0,0.5); }
+            to { box-shadow: 0 0 20px rgba(255,0,0,0.8); }
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(0,0,0,0.5);
+            height: 6px;
+            border-radius: 3px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff0000, #ff4444);
+            width: 0%;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 20px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5));
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0,0,0,0.95);
+            text-align: center;
+            padding: 2rem;
+            border-top: 2px solid #ff0000;
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            nav { padding: 0 1rem; }
+        }
+
+        /* Typing Effect */
+        .typing {
+            border-right: 3px solid #ff0000;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: #ff0000; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor" id="cursor"></div>
+    
+    <header>
+        <nav>
+            <div class="logo">🧠 MIND FORGE</div>
+            <button class="cta-button" onclick="scrollToSection('buy')">GET THE EDGE NOW</button>
+        </nav>
+    </header>
+
+    <section class="hero fade-in">
+        <h1>Master the Hidden Psychology of DOMINATION</h1>
+        <p class="typing" id="hero-text">Your mind is your greatest weapon. Weaponize it. Control others. Close every deal. Build unstoppable momentum. <span id="cursor-text"></span></p>
+        <button class="cta-button" style="font-size: 1.3rem; padding: 15px 40px;" onclick="scrollToSection('buy')">UNLOCK YOUR MIND - $97</button>
+    </section>
+
+    <section id="psychology">
+        <h2 class="fade-in">Weaponized Psychology Secrets</h2>
+        <div class="cards-grid">
+            <div class="card fade-in">
+                <h3>🔥 The Scarcity Trigger</h3>
+                <p>Why people buy when they're AFRAID of missing out. Use this 3-second psychological hack to close 80% more sales instantly.</p>
+                <div class="warning">⚠️ Warning: This creates addictive buying behavior. Use responsibly.</div>
+            </div>
+            <div class="card fade-in">
+                <h3>🧠 Authority Halo Effect</h3>
+                <p>Make people obey you without question. The exact phrases that trigger instant compliance in negotiations and sales.</p>
+                <div class="warning">⚠️ Warning: Bypasses rational thinking. Test on low-stakes situations first.</div>
+            </div>
+            <div class="card fade-in">
+                <h3>💎 Loss Aversion Mastery</h3>
+                <p>People fear loss 2.6x more than they desire gain. Weaponize this to make "No" impossible.</p>
+                <div class="warning">⚠️ Warning: Can create urgency addiction. Monitor your targets.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-upgrade" style="background: rgba(0,0,0,0.3);">
+        <h2 class="fade-in">Why Your Current Work SUCKS</h2>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <p style="font-size: 1.3rem; margin-bottom: 2rem; opacity: 0.9;">
+                You're leaving 87% of your potential income on the table. Average performers use 13% of their brain's selling power.
+            </p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress"></div>
+            </div>
+            <p style="font-size: 1.2rem; margin-top: 1rem;">
+                <strong>Your Current Performance: <span id="perf">13%</span></strong>
+            </p>
+        </div>
+    </section>
+
+    <section id="buy">
+        <h2 class="fade-in">Get the Complete MindForge System</h2>
+        <div style="max-width: 600px; margin: 3rem auto; text-align: center;">
+            <div style="background: rgba(255,0,0,0.15); border: 3px solid #ff0000; border-radius: 20px; padding: 3rem;">
+                <h3 style="font-size: 2.5rem; margin-bottom: 1rem;">ONLY $97</h3>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">Lifetime access • Instant download • 100% results guaranteed</p>
+                <div class="warning" style="margin-bottom: 2rem;">
+                    ⚠️ <strong>LIMITED: Only 17 spots left at this price</strong> (Price jumps to $297 in 24 hours)
+                </div>
+                <button class="cta-button" style="font-size: 1.5rem; padding: 20px 50px;" onclick="purchase()">
+                    SECURE YOUR EDGE NOW
+                </button>
+            </div>
+            <div style="margin-top: 2rem; opacity: 0.7; font-size: 0.9rem;">
+                💳 Secure Checkout • Instant Access • 30-Day Money Back Guarantee
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 MindForge. Weaponize your mind. Dominate your market.</p>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Smooth Scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Typing Effect
+        const text = "Your mind is your greatest weapon. Weaponize it. Control others. Close every deal. Build unstoppable momentum.";
+        const heroText = document.getElementById('hero-text');
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                heroText.innerHTML = text.slice(0, i + 1) + '<span id="cursor-text"></span>';
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+        setTimeout(typeWriter, 1000);
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Progress Bar Animation
+        window.addEventListener('scroll', () => {
+            const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 87;
+            document.getElementById('progress').style.width = scrolled + '%';
+            document.getElementById('perf').textContent = Math.round(scrolled) + '%';
+        });
+
+        // Purchase Simulation
+        function purchase() {
+            alert('🎉 Purchase Successful! Check your email for instant access.\n\nYour mind transformation begins NOW.');
+            // Simulate scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelector('.hero').style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+
+        // Countdown Timer (Fake urgency)
+        let spots = 17;
+        setInterval(() => {
+            spots = Math.max(1, spots - 1);
+            // Update DOM if needed
+        }, 30000);
+    </script>
+</body>
+</html>
